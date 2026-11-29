@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Atur ulang kata sandi — Masa Depan</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400..700&display=swap">
+<style>
+:root{--ink:#0C0C0B;--ink-2:#3B3B38;--hair:#E6E6E2;--danger:#B5483A;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;display:grid;place-items:center;background:#fff;color:var(--ink);font-family:"Geist",system-ui,sans-serif;padding:24px max(20px,env(safe-area-inset-left,0px))}
+form{width:min(380px,100%);display:grid;gap:14px}
+h1{margin:0 0 6px;font-size:2rem;letter-spacing:-.045em;font-weight:600}
+label{display:grid;gap:6px;font-size:.82rem;font-weight:550;color:var(--ink-2)}
+input{height:50px;border:1px solid var(--hair);border-radius:14px;padding:0 16px;font:inherit;font-size:1rem}
+input:focus{outline:none;border-color:var(--ink)}
+button{height:52px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+p{margin:0;font-size:.88rem;min-height:1.3em}
+</style>
+</head>
+<body>
+<form id="f"><h1>Kata sandi baru.</h1>
+  <label>Kata sandi baru<input type="password" id="pw" autocomplete="new-password" minlength="8" required placeholder="Minimal 8 karakter"></label>
+  <button type="submit">Simpan</button><p id="m" role="status"></p></form>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script>
+const c=window.MDQ_CONFIG||{},sb=c.supabaseUrl&&c.supabaseAnonKey?supabase.createClient(c.supabaseUrl,c.supabaseAnonKey):null,m=document.getElementById('m');
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();if(!sb){m.textContent='Situs belum tersambung ke database.';return}
+  const pw=document.getElementById('pw').value;if(pw.length<8){m.textContent='Minimal 8 karakter.';return}
+  const {error}=await sb.auth.updateUser({password:pw});
+  if(error){m.style.color='var(--danger)';m.textContent='Tautan sudah kedaluwarsa. Minta tautan baru dari halaman masuk.';return}
+  m.textContent='Tersimpan. Mengalihkan…';setTimeout(()=>location.replace('app'),800)};
+</script>
+</body>
+</html>

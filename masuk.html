@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Masuk — Masa Depan</title>
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap">
+<style>
+:root{--paper:#fff;--paper-2:#F6F6F4;--ink:#0C0C0B;--ink-2:#3B3B38;--mute:#85857F;--hair:#E6E6E2;--brass:#9A7A3E;--danger:#B5483A;
+  --text:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+html,body{height:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);-webkit-font-smoothing:antialiased;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:100%}
+@media (max-width:900px){body{grid-template-columns:1fr}.side{display:none!important}}
+.side{background:#0C0C0B;color:#fff;padding:48px max(48px,env(safe-area-inset-left,0px));display:flex;flex-direction:column;justify-content:space-between;position:relative;overflow:hidden}
+.side::after{content:"";position:absolute;inset:0;background-image:linear-gradient(#1f1f1d 1px,transparent 1px);background-size:100% 56px;opacity:.6;pointer-events:none}
+.side>*{position:relative;z-index:1}
+.side blockquote{margin:0;font-size:clamp(1.8rem,3vw,2.6rem);font-weight:600;letter-spacing:-.04em;line-height:1.1;max-width:16ch}
+.side cite{display:block;margin-top:18px;font-style:normal;font-family:var(--mono);font-size:.78rem;color:#8a8a84;letter-spacing:.08em}
+.side .fig{font-family:var(--mono);font-size:.8rem;color:#8a8a84;display:grid;gap:10px}
+.side .fig b{color:#fff;font-weight:600}
+.mark{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;font-weight:650;letter-spacing:-.03em}
+.mark i{width:26px;height:26px;border-radius:7px;background:#fff;display:grid;place-items:center}
+main{display:grid;place-items:center;padding:40px max(20px,env(safe-area-inset-left,0px)) 40px max(20px,env(safe-area-inset-right,0px))}
+.card{width:min(400px,100%);display:grid;gap:22px}
+.mmark{display:none}
+@media (max-width:900px){.mmark{display:flex}.mmark i{background:var(--ink)}}
+h1{margin:0;font-size:2.2rem;letter-spacing:-.045em;line-height:1;font-weight:600}
+.sub{margin:8px 0 0;color:var(--ink-2);font-size:.95rem}
+.tabs{display:grid;grid-template-columns:1fr 1fr;background:var(--paper-2);border-radius:999px;padding:4px}
+.tabs button{border:0;background:transparent;border-radius:999px;padding:10px;font:inherit;font-size:.9rem;font-weight:550;color:var(--mute);cursor:pointer}
+.tabs button[aria-selected="true"]{background:#fff;color:var(--ink);box-shadow:0 1px 3px rgba(0,0,0,.08)}
+form{display:grid;gap:14px}
+label{display:grid;gap:6px;font-size:.82rem;font-weight:550;color:var(--ink-2)}
+input{height:50px;border:1px solid var(--hair);border-radius:14px;padding:0 16px;font:inherit;font-size:1rem;color:var(--ink);background:#fff}
+input:focus{outline:none;border-color:var(--ink);box-shadow:0 0 0 4px #EFEFEC}
+.btn{height:52px;border-radius:999px;border:0;background:var(--ink);color:#fff;font:inherit;font-weight:600;font-size:1rem;cursor:pointer;margin-top:6px}
+.btn:disabled{opacity:.55;cursor:wait}
+.msg{min-height:1.3em;font-size:.86rem;margin:0}
+.msg.err{color:var(--danger)}
+.msg.ok{color:var(--ink-2)}
+.fine{font-size:.8rem;color:var(--mute);margin:0}
+.fine a{color:inherit}
+.link{border:0;background:none;padding:0;font:inherit;font-size:.82rem;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;cursor:pointer;justify-self:start}
+.notice{padding:14px 16px;border-radius:14px;background:var(--paper-2);font-size:.88rem;color:var(--ink-2)}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<aside class="side" aria-hidden="true">
+  <a class="mark" href="./"><i><svg width="14" height="14" viewBox="0 0 64 64"><path d="M12 50V14l20 20 20-20v36" fill="none" stroke="#0C0C0B" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Masa Depan</a>
+  <div><blockquote>Jangan menabung dari sisa belanja. Belanjakan sisa dari tabungan.</blockquote><cite>— WARREN BUFFETT</cite></div>
+  <div class="fig"><span>Uang tersedia <b>Rp 6.640.898</b></span><span>Aman dipakai hari ini <b>Rp134.238</b></span><span>Target menikah <b>28%</b></span></div>
+</aside>
+<main>
+  <div class="card">
+    <a class="mark mmark" href="./"><i><svg width="14" height="14" viewBox="0 0 64 64"><path d="M12 50V14l20 20 20-20v36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Masa Depan</a>
+    <div><h1 id="title">Selamat datang kembali.</h1><p class="sub" id="sub">Masuk untuk melanjutkan catatanmu.</p></div>
+    <div class="notice" id="cfgNotice" hidden>Situs ini belum tersambung ke database. Isi <b>js/config.js</b> dengan Project URL dan anon key Supabase.</div>
+    <div class="tabs" role="tablist"><button type="button" role="tab" id="tIn" aria-selected="true">Masuk</button><button type="button" role="tab" id="tUp" aria-selected="false">Daftar</button></div>
+    <form id="form" novalidate>
+      <label id="nameRow" hidden>Nama panggilan<input type="text" id="name" autocomplete="nickname" maxlength="40" placeholder="Qodri"></label>
+      <label>Email<input type="email" id="email" autocomplete="email" required placeholder="nama@email.com"></label>
+      <label>Kata sandi<input type="password" id="pw" autocomplete="current-password" required minlength="8" placeholder="Minimal 8 karakter"></label>
+      <button class="btn" id="go" type="submit">Masuk</button>
+      <p class="msg" id="msg" role="status"></p>
+      <button type="button" class="link" id="forgot">Lupa kata sandi?</button>
+    </form>
+    <p class="fine">Masa Depan tidak pernah meminta PIN, password bank, atau kode OTP bank. <a href="./">Kembali ke beranda</a></p>
+  </div>
+</main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script>
+(function(){
+  const cfg=window.MDQ_CONFIG||{};
+  const sb=(cfg.supabaseUrl&&cfg.supabaseAnonKey&&window.supabase)?window.supabase.createClient(cfg.supabaseUrl,cfg.supabaseAnonKey):null;
+  const $=id=>document.getElementById(id);
+  const qs=new URLSearchParams(location.search);
+  const next=/^[a-z]+$/.test(qs.get('next')||'')?qs.get('next'):'app';
+  let mode=qs.get('daftar')?'up':'in';
+  const msg=(t,ok)=>{$('msg').textContent=t||'';$('msg').className='msg '+(ok?'ok':'err')};
+  function setMode(m){
+    mode=m;$('tIn').setAttribute('aria-selected',m==='in');$('tUp').setAttribute('aria-selected',m==='up');
+    $('nameRow').hidden=m!=='up';$('forgot').hidden=m!=='in';
+    $('title').textContent=m==='up'?'Mulai catatan barumu.':'Selamat datang kembali.';
+    $('sub').textContent=m==='up'?'Gratis. Buku pribadimu langsung siap.':'Masuk untuk melanjutkan catatanmu.';
+    $('go').textContent=m==='up'?'Buat akun':'Masuk';
+    $('pw').autocomplete=m==='up'?'new-password':'current-password';msg('');
+  }
+  $('tIn').onclick=()=>setMode('in');$('tUp').onclick=()=>setMode('up');setMode(mode);
+  if(!sb){$('cfgNotice').hidden=false;$('go').disabled=true;return}
+  sb.auth.getSession().then(({data})=>{if(data.session)location.replace(next)});
+  const tr=e=>{const m=(e&&e.message)||'';
+    if(/Invalid login/i.test(m))return 'Email atau kata sandi salah.';
+    if(/already registered|already exists/i.test(m))return 'Email ini sudah terdaftar. Silakan masuk.';
+    if(/Password should be|at least/i.test(m))return 'Kata sandi minimal 8 karakter.';
+    if(/Email not confirmed/i.test(m))return 'Email belum dikonfirmasi. Cek kotak masuk emailmu.';
+    if(/rate limit/i.test(m))return 'Terlalu banyak percobaan. Tunggu beberapa menit.';
+    if(/fetch|network/i.test(m))return 'Koneksi gagal. Periksa internetmu.';
+    return 'Gagal: '+m;};
+  $('form').onsubmit=async e=>{
+    e.preventDefault();
+    const email=$('email').value.trim(),pw=$('pw').value,name=$('name').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return msg('Tulis email yang valid.');
+    if(pw.length<8)return msg('Kata sandi minimal 8 karakter.');
+    $('go').disabled=true;msg(mode==='up'?'Membuat akun…':'Masuk…',true);
+    try{
+      if(mode==='up'){
+        const {data,error}=await sb.auth.signUp({email,password:pw,options:{data:{name:name||email.split('@')[0]},emailRedirectTo:new URL('app',location.href).href}});
+        if(error)throw error;
+        if(!data.session){msg('Akun dibuat. Cek email untuk konfirmasi, lalu masuk.',true);$('go').disabled=false;setMode('in');return}
+      }else{
+        const {error}=await sb.auth.signInWithPassword({email,password:pw});
+        if(error)throw error;
+      }
+      location.replace(next);
+    }catch(err){msg(tr(err));$('go').disabled=false}
+  };
+  $('forgot').onclick=async()=>{
+    const email=$('email').value.trim();
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))return msg('Tulis emailmu dulu, lalu tekan "Lupa kata sandi?".');
+    const {error}=await sb.auth.resetPasswordForEmail(email,{redirectTo:new URL('reset',location.href).href});
+    msg(error?tr(error):'Jika email terdaftar, tautan atur ulang kata sandi sudah dikirim.',!error);
+  };
+})();
+</script>
+</body>
+</html>
