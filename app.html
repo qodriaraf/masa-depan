@@ -960,8 +960,7 @@ function dailyPlan(m){
 function todayLimit(){
   const m=monthOf(todayStr());const p=dailyPlan(m);
   if(p&&p.free>0)return{limit:p.perDay,src:'plan'};
-  const bal=balances();const cash=S.settings.accounts.filter(spendable).reduce((s,a)=>s+(bal[a.id]||0),0);
-  const today=todayStr();
+  const bal=balances();const today=todayStr();const cash=S.settings.accounts.filter(spendable).reduce((s,a)=>s+(bal[a.id]||0),0)+spentOn(today);
   const bills=S.settings.accounts.filter(a=>a.kind==='paylater'&&(bal[a.id]||0)<0&&a.dueDate&&a.dueDate>=today);
   const marks=[...bills.map(a=>a.dueDate),...recurItems().filter(x=>x.r.type==='in'&&!x.due).map(x=>x.date)].sort();
   const until=marks[0];if(!until)return null;
@@ -1396,6 +1395,7 @@ function viewImport(v){
     <div class="row" style="margin-top:16px"><button class="btn" id="exp2">Ekspor semua transaksi (CSV)</button></div>
   </section></div>`;
   if(preview)renderPreview();
+  if(window.mdq&&window.MDQ_SB)renderTelegram(v);
   if(S.book.kind==='shared'&&window.mdq)renderMembers(v);
   $('#readNotif').onclick=()=>{const rows=parseNotifBlock($('#notifText').value);
     if(!rows.length){$('#notifMsg').textContent='Tidak ada nominal Rupiah yang terbaca. Pastikan teks memuat angka seperti Rp45.000.';return}
@@ -1699,6 +1699,35 @@ boot();
   setTimeout(()=>{if(S.ready&&(S.tab==='ringkasan'||S.tab==='analisis')&&!$('#ov'))renderAll();midnight()},next-n)})();
 
 
+
+/* ---------- Telegram ---------- */
+async function renderTelegram(v){
+  const sb=window.MDQ_SB;const sec=document.createElement('section');sec.className='panel';
+  v.firstElementChild.insertBefore(sec,v.firstElementChild.children[1]||null);
+  sec.innerHTML='<p class="hint">Memuat status Telegram…</p>';
+  const fnUrl=window.MDQ_CONFIG.supabaseUrl+'/functions/v1/telegram';
+  let bot=null;try{const r=await fetch(fnUrl+'?task=info');if(r.ok)bot=(await r.json()).bot}catch(e){}
+  const {data:link}=await sb.from('telegram_links').select('tg_name,daily_report,linked_at').maybeSingle();
+  if(!sec.isConnected)return;
+  if(!bot){sec.innerHTML='<div class="panel-h"><h2>Lapor lewat Telegram</h2></div><p class="hint">Bot Telegram sedang disiapkan. Coba lagi nanti.</p>';return}
+  if(link){
+    sec.innerHTML=`<div class="panel-h"><div><h2>Telegram terhubung</h2><p>Akun Telegram ${esc(link.tg_name||'')} · sejak ${esc(dayLabel(String(link.linked_at).slice(0,10)))}</p></div></div>
+      <p class="hint">Chat ke <a href="https://t.me/${esc(bot)}" target="_blank" rel="noopener">@${esc(bot)}</a>, misalnya <span class="kbd">makan siang 32rb gopay</span>. Catatan masuk ke buku <b>Pribadi</b>.</p>
+      <div class="row" style="margin-top:12px"><a class="btn sm pri" href="https://t.me/${esc(bot)}" target="_blank" rel="noopener">Buka bot</a><button class="btn sm danger" id="tgOff" type="button">Putuskan</button></div>`;
+    $('#tgOff').onclick=async()=>{const b=$('#tgOff');if(b.dataset.armed!=='1'){b.dataset.armed='1';b.textContent='Yakin putuskan?';return}await sb.from('telegram_links').delete().neq('chat_id',0);toast('Telegram diputuskan');renderAll()};
+    return;
+  }
+  sec.innerHTML=`<div class="panel-h"><div><h2>Lapor lewat Telegram</h2><p>Cukup chat pengeluaranmu ke bot, otomatis tercatat di sini.</p></div></div>
+    <button class="btn pri" id="tgOn" type="button">Hubungkan Telegram</button><p class="hint" id="tgMsg" style="margin-top:8px"></p>`;
+  $('#tgOn').onclick=async()=>{
+    const {data:code,error}=await sb.rpc('create_telegram_code');
+    if(error){$('#tgMsg').textContent='Gagal membuat kode. Coba lagi.';return}
+    const url=`https://t.me/${bot}?start=${code}`;
+    $('#tgMsg').innerHTML=`Buka <a href="${esc(url)}" target="_blank" rel="noopener">@${esc(bot)}</a> lalu tekan <b>Start</b>. Kalau tidak otomatis, kirim <span class="kbd">/start ${esc(code)}</span> ke bot. Kode berlaku 15 menit.`;
+    try{window.open(url,'_blank')}catch(e){}
+    let n=0;const iv=setInterval(async()=>{n++;const {data}=await sb.from('telegram_links').select('user_id').maybeSingle();if(data||n>60||!sec.isConnected){clearInterval(iv);if(data){toast('Telegram terhubung');renderAll()}}},5000);
+  };
+}
 /* ---------- versi publik: anggota, undangan, keluar ---------- */
 (function(){const b=document.getElementById('signOut');if(!b)return;if(!window.mdq||!window.mdq.configured){b.hidden=true;return}b.onclick=()=>window.mdq.signOut()})();
 async function checkInvites(){
