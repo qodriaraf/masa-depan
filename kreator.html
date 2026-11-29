@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<title>Kreator — Al A’raf Family</title>
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400..600&display=swap">
+<style>
+/* Ruang kreator: angka besar di atas kertas putih, satu baris hitam untuk tren pendaftaran. */
+:root{--paper:#fff;--paper-2:#F6F6F4;--ink:#0C0C0B;--ink-2:#3B3B38;--mute:#85857F;--hair:#E6E6E2;--brass:#9A7A3E;--danger:#B5483A;
+  --text:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,sans-serif;--mono:"Geist Mono",ui-monospace,Menlo,monospace;color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:15.5px;line-height:1.6;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1080px;margin:0 auto;padding:28px max(20px,env(safe-area-inset-right,0px)) 60px max(20px,env(safe-area-inset-left,0px))}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:22px;border-bottom:1px solid var(--hair)}
+.mark{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.02em;text-decoration:none;color:inherit}
+.mark i{width:28px;height:28px;border-radius:8px;background:var(--ink);display:grid;place-items:center}
+.tag{font-family:var(--mono);font-size:.7rem;letter-spacing:.12em;text-transform:uppercase;color:var(--brass);background:#F3ECDD;border-radius:999px;padding:3px 10px}
+nav{display:flex;gap:16px;font-size:.86rem}
+nav a{color:var(--ink-2)}
+h1{font-size:clamp(2rem,5vw,3rem);letter-spacing:-.035em;margin:36px 0 6px;font-weight:800}
+.sub{color:var(--ink-2);margin:0}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--hair);border-radius:22px;overflow:hidden;margin-top:32px}
+.kpis>div{padding:22px;border-left:1px solid var(--hair)}
+.kpis>div:first-child{border-left:0}
+.lbl{font-family:var(--mono);font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.big{font-size:2.4rem;font-weight:800;letter-spacing:-.04em;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.small{font-size:.82rem;color:var(--mute)}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.kpis>div:nth-child(3){border-left:0}.kpis>div:nth-child(n+3){border-top:1px solid var(--hair)}}
+section{margin-top:40px}
+h2{font-size:1.1rem;letter-spacing:-.02em;margin:0 0 14px;font-weight:700}
+.chart{border:1px solid var(--hair);border-radius:22px;padding:22px}
+.list{border-top:1px solid var(--ink)}
+.list div{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:18px;padding:12px 0;border-bottom:1px solid var(--hair);font-size:.92rem}
+.list span:not(:first-child){color:var(--mute);font-family:var(--mono);font-size:.78rem;white-space:nowrap}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.links a{display:block;padding:16px 18px;border:1px solid var(--hair);border-radius:16px;text-decoration:none;color:inherit}
+.links a:hover{border-color:var(--ink)}
+.links b{display:block;font-weight:700}
+.links small{color:var(--mute)}
+.msg{padding:16px;border-radius:14px;background:var(--paper-2);margin-top:30px}
+.btn{border:1px solid var(--hair);background:#fff;border-radius:999px;padding:8px 16px;font:inherit;font-size:.86rem;cursor:pointer}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <a class="mark" href="./"><i><svg width="15" height="15" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 52 32 12l18 40M20.5 38h23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Al A’raf Family <span class="tag">Kreator</span></a>
+    <nav><a href="app">Buka aplikasi</a><a href="./">Halaman umum</a></nav>
+  </header>
+  <p class="msg" id="msg">Memuat statistik…</p>
+  <main id="main" hidden>
+    <h1>Ruang kreator.</h1>
+    <p class="sub" id="upd"></p>
+    <div class="kpis">
+      <div><div class="lbl">Pengguna</div><div class="big" id="kUsers">0</div><div class="small" id="kUsers7">+0 minggu ini</div></div>
+      <div><div class="lbl">Aktif 7 hari</div><div class="big" id="kActive">0</div><div class="small">masuk dalam 7 hari</div></div>
+      <div><div class="lbl">Transaksi</div><div class="big" id="kTx">0</div><div class="small" id="kTx7">+0 minggu ini</div></div>
+      <div><div class="lbl">Buku bersama</div><div class="big" id="kBooks">0</div><div class="small" id="kMembers">0 anggota</div></div>
+    </div>
+    <section><h2>Pendaftaran 30 hari terakhir</h2><div class="chart"><svg id="sg" viewBox="0 0 600 160" width="100%" height="160" role="img" aria-label="Grafik pendaftaran harian"></svg></div></section>
+    <section><h2>Pengguna terbaru</h2><div class="list" id="recent"></div><p class="small">Hanya nama tampilan dan tanggal. Data keuangan pengguna tidak pernah terlihat di sini.</p></section>
+    <section><h2>Kelola</h2><div class="links">
+      <a href="https://supabase.com/dashboard/project/xkvhrxiygwykdbnbkxpu" target="_blank" rel="noopener"><b>Database Supabase</b><small>Pengguna, tabel, autentikasi</small></a>
+      <a href="https://github.com/qodriaraf/masa-depan" target="_blank" rel="noopener"><b>Kode situs (GitHub)</b><small>File halaman dan pengaturan Pages</small></a>
+      <a href="https://qodriaraf.github.io/masa-depan/" target="_blank" rel="noopener"><b>Halaman umum</b><small>Link untuk dibagikan</small></a>
+    </div></section>
+  </main>
+</div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="js/config.js"></script>
+<script>
+(async function(){
+  const c=window.MDQ_CONFIG||{},msg=document.getElementById('msg');
+  if(!c.supabaseUrl||!window.supabase){msg.textContent='Situs belum tersambung ke database.';return}
+  const sb=supabase.createClient(c.supabaseUrl,c.supabaseAnonKey);
+  const {data:{session}}=await sb.auth.getSession();
+  if(!session){location.replace('masuk?next=kreator');return}
+  const {data,error}=await sb.rpc('creator_stats');
+  if(error){msg.textContent=/forbidden/.test(error.message)?'Halaman ini khusus kreator. Akunmu tidak terdaftar sebagai kreator.':'Gagal memuat statistik: '+error.message;return}
+  const n=v=>Number(v||0).toLocaleString('id-ID');
+  const set=(id,t)=>document.getElementById(id).textContent=t;
+  set('kUsers',n(data.users));set('kUsers7','+'+n(data.users_7d)+' minggu ini');set('kActive',n(data.active_7d));
+  set('kTx',n(data.tx));set('kTx7','+'+n(data.tx_7d)+' minggu ini');set('kBooks',n(data.books));set('kMembers',n(data.members)+' anggota');
+  set('upd','Diperbarui '+new Date().toLocaleString('id-ID',{dateStyle:'long',timeStyle:'short'}));
+  // grafik pendaftaran
+  const days=[];const now=new Date();for(let i=29;i>=0;i--){const d=new Date(now.getFullYear(),now.getMonth(),now.getDate()-i);days.push(d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0'))}
+  const map={};(data.signups||[]).forEach(r=>map[String(r.d).slice(0,10)]=Number(r.n));
+  const vals=days.map(d=>map[d]||0),max=Math.max(1,...vals),W=600,H=160,bw=W/30;
+  const svg=document.getElementById('sg');const NS='http://www.w3.org/2000/svg';
+  vals.forEach((v,i)=>{const h=v?Math.max(4,(v/max)*(H-34)):2;const r=document.createElementNS(NS,'rect');r.setAttribute('x',i*bw+3);r.setAttribute('y',H-20-h);r.setAttribute('width',bw-6);r.setAttribute('height',h);r.setAttribute('rx',3);r.setAttribute('fill',v?'#0C0C0B':'#E6E6E2');const t=document.createElementNS(NS,'title');t.textContent=days[i]+': '+v+' pendaftar';r.appendChild(t);svg.appendChild(r)});
+  [[0,days[0]],[29,days[29]]].forEach(([i,d])=>{const t=document.createElementNS(NS,'text');t.setAttribute('x',i===0?2:W-2);t.setAttribute('y',H-4);t.setAttribute('text-anchor',i===0?'start':'end');t.setAttribute('font-size','11');t.setAttribute('fill','#85857F');t.setAttribute('font-family','Geist Mono,monospace');const [y,m,dd]=d.split('-').map(Number);t.textContent=new Date(y,m-1,dd).toLocaleDateString('id-ID',{day:'numeric',month:'short'});svg.appendChild(t)});
+  // pengguna terbaru
+  const fmt=s=>s?new Date(s).toLocaleDateString('id-ID',{day:'numeric',month:'short',year:'numeric'}):'—';
+  const box=document.getElementById('recent');
+  (data.recent||[]).forEach(u=>{const row=document.createElement('div');const a=document.createElement('span');a.textContent=u.name;const b=document.createElement('span');b.textContent='daftar '+fmt(u.created_at);const cc=document.createElement('span');cc.textContent='terakhir '+fmt(u.last_sign_in_at);row.append(a,b,cc);box.appendChild(row)});
+  msg.hidden=true;document.getElementById('main').hidden=false;
+})();
+</script>
+</body>
+</html>

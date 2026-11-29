@@ -3,21 +3,21 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Masa Depan — Buku keuangan pribadi</title>
+<title>Al A’raf Family — Buku keuangan pribadi</title>
 <meta name="description" content="Catat uang masuk dan keluar dari BRImo, GoPay, ShopeePay, dan tunai. Tahu batas aman belanja per hari, siapkan tagihan paylater, dan kejar target nikah atau rumah.">
 <meta name="theme-color" content="#0C0C0B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C0C0B'/%3E%3Cpath d='M18 44V20l14 14 14-14v24' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230C0C0B'/%3E%3Cpath d='M18 46 32 18l14 28M22.5 37h19' fill='none' stroke='%23fff' stroke-width='5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..800&family=Geist+Mono:wght@400..600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Geist+Mono:wght@400..600&display=swap">
 <style>
 /* Arah: "buku besar pribadi" — kertas putih, tinta hitam, satu aksen kuningan untuk detail kecil.
    Mahal karena menahan diri: ruang kosong lebar, garis rambut, angka besar bertipe mono. */
 :root{
   --paper:#FFFFFF; --paper-2:#F6F6F4; --ink:#0C0C0B; --ink-2:#3B3B38; --mute:#85857F; --hair:#E6E6E2;
   --brass:#9A7A3E; --brass-soft:#F3ECDD; --night:#0C0C0B; --night-2:#1A1A18; --night-hair:#2B2B28;
-  --display:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
-  --text:"Geist",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --display:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+  --text:"Plus Jakarta Sans",ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
   --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
   --gut:max(20px,env(safe-area-inset-left,0px));
   color-scheme:light;
@@ -31,7 +31,7 @@ a{color:inherit}
 .wrap{max-width:1240px;margin:0 auto;padding-left:max(20px,env(safe-area-inset-left,0px));padding-right:max(20px,env(safe-area-inset-right,0px))}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums;letter-spacing:-.01em}
 .eyebrow{font-family:var(--mono);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.045em;line-height:.98;font-weight:600}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance;letter-spacing:-.035em;line-height:1.02;font-weight:700}
 p{margin:0}
 .btn{display:inline-flex;align-items:center;gap:10px;height:52px;padding:0 26px;border-radius:999px;font-weight:550;font-size:.98rem;text-decoration:none;border:1px solid var(--ink);transition:transform .2s ease,background .2s ease,color .2s ease}
 .btn.solid{background:var(--ink);color:#fff}
@@ -227,7 +227,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <header class="nav" id="nav">
   <div class="wrap">
-    <a class="mark" href="#" aria-label="Masa Depan, beranda"><i><svg width="14" height="14" viewBox="0 0 64 64" aria-hidden="true"><path d="M12 50V14l20 20 20-20v36" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Masa Depan <small>oleh Qodri</small></a>
+    <a class="mark" href="#" aria-label="Al A’raf Family, beranda"><i><svg width="14" height="14" viewBox="0 0 64 64" aria-hidden="true"><path d="M14 52 32 12l18 40M20.5 38h23" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/></svg></i>Al A’raf Family</a>
     <nav aria-label="Navigasi utama"><a href="#fitur">Fitur</a><a href="#target">Target</a><a href="#keamanan">Keamanan</a><a href="#tanya">Tanya jawab</a></nav>
     <a class="btn solid cta" href="masuk">Masuk</a>
   </div>
@@ -239,7 +239,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div>
       <span class="pill"><b>Gratis</b> Buku keuangan untuk gaji bulanan di Indonesia</span>
       <h1 id="h1"><span class="line"><span>Tahu persis</span></span><span class="line"><span>ke mana uangmu</span></span><span class="line"><span class="soft">pergi.</span></span></h1>
-      <p class="lede">Catat pengeluaran dari BRImo, GoPay, ShopeePay, dan tunai dalam hitungan detik. Masa Depan menghitung batas aman belanja harianmu, menyiapkan tagihan paylater, dan mengukur seberapa dekat kamu dengan hari pernikahan, rumah, atau mobil impian.</p>
+      <p class="lede">Catat pengeluaran dari BRImo, GoPay, ShopeePay, dan tunai dalam hitungan detik. Al A’raf Family menghitung batas aman belanja harianmu, menyiapkan tagihan paylater, dan mengukur seberapa dekat kamu dengan hari pernikahan, rumah, atau mobil impian.</p>
       <div class="ctas"><a class="btn solid" href="masuk?daftar=1">Mulai gratis <span class="arr">→</span></a><a class="btn ghost" href="#fitur">Lihat cara kerjanya</a></div>
       <p class="fine">Tanpa kartu kredit. Tanpa menghubungkan rekening bank.</p>
     </div>
@@ -344,7 +344,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
     <div class="copy">
       <div class="eyebrow">Target</div>
       <h2 style="margin-top:16px">Hari besarmu, dalam angka.</h2>
-      <p>Geser target dan tabungan bulananmu. Masa Depan memperkirakan kapan tercapai dan memberi tanda kalau melewati tenggat.</p>
+      <p>Geser target dan tabungan bulananmu. Al A’raf Family memperkirakan kapan tercapai dan memberi tanda kalau melewati tenggat.</p>
     </div>
     <div class="ctl">
       <label for="gT"><div class="top"><span>Target</span><output id="oT" class="mono">Rp300.000.000</output></div><input type="range" id="gT" min="10000000" max="1000000000" step="5000000" value="300000000"></label>
@@ -367,7 +367,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 
 <section class="sec" id="keamanan" style="padding-top:0">
   <div class="wrap">
-    <div class="sec-h"><div><div class="eyebrow">Keamanan</div><h2 style="margin-top:16px">Uangmu tidak pernah kami sentuh.</h2></div><p>Masa Depan hanya buku catatan. Tidak ada akses ke rekening, tidak ada PIN, tidak ada OTP.</p></div>
+    <div class="sec-h"><div><div class="eyebrow">Keamanan</div><h2 style="margin-top:16px">Uangmu tidak pernah kami sentuh.</h2></div><p>Al A’raf Family hanya buku catatan. Tidak ada akses ke rekening, tidak ada PIN, tidak ada OTP.</p></div>
     <div class="trust">
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg><h3>Tidak terhubung ke bank</h3><p>Kami tidak pernah meminta PIN, password bank, atau kode OTP. Jangan berikan itu kepada siapa pun.</p></div>
       <div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg><h3>Buku pribadi tetap pribadi</h3><p>Setiap baris data dikunci ke akunmu di tingkat database. Orang lain, termasuk anggota buku bersama, tidak bisa membacanya.</p></div>
@@ -398,7 +398,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
 </section>
 </main>
 
-<footer><div class="wrap"><span>© <span id="yr">2026</span> Masa Depan oleh Qodri</span><span>Buku catatan keuangan. Bukan bank, bukan nasihat investasi.</span></div></footer>
+<footer><div class="wrap"><span>© <span id="yr">2026</span> Al A’raf Family</span><span>Buku catatan keuangan. Bukan bank, bukan nasihat investasi.</span></div></footer>
 
 <script src="js/parser.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>

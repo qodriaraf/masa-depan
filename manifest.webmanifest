@@ -1,7 +1,7 @@
 {
-  "name": "Masa Depan",
-  "short_name": "Masa Depan",
-  "description": "Buku keuangan pribadi dan bersama.",
+  "name": "Al A’raf Family",
+  "short_name": "Al A’raf",
+  "description": "Buku keuangan keluarga.",
   "start_url": "./app",
   "display": "standalone",
   "background_color": "#FFFFFF",
